@@ -1,16 +1,32 @@
-const input = document.getElementById("input-text");
-const btn = document.getElementById("btn");
-const itemStorage = document.getElementById("item");
+const foemEl = document.querySelector("form");
+const foemInput = document.querySelector("form input");
+const todosEL = document.querySelector(".todos");
+const todos = JSON.parse(localStorage.getItem("todos"))
+// const todos = [ ];
 
-function deleteTask(button) {
-  const li = button.parentElement;
-  itemStorage.removeChild(li);
-}
-
-btn.addEventListener("click", function add() {
-  const value = input.value;
-  if (value === "") return; 
-
-  itemStorage.innerHTML += `<li><span>${value}</span><button onclick="deleteTask(this)">Delete</button></li>`;
- 
+foemEl.addEventListener("submit", function (event) {
+  event.preventDefault();
+  if (foemInput.value === "") return alert("please iniput the todo");
+  const inputText = foemInput.value;
+  todos.push({ text: inputText });
+  
+  localStorage.setItem("todos",JSON.stringify(todos));
+  console.log(inputText);
+  displayTodos();
+  
 });
+const displayTodos = function () {
+  todosEL.innerHTML = "";
+  for (const todo of todos) {
+    const html = `<li class="todo">
+            <span class="todo-task">${todo.text}</span>
+            <div>
+              <button class="btn-update">update</button>
+              <button class="btn-delete">delete</button>
+            </div>
+          </li>
+         `;
+    todosEL.insertAdjacentHTML("beforeend", html);
+  }
+  foemInput.value="";
+};
