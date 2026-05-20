@@ -35,7 +35,7 @@ todosEL.addEventListener("click", function (event) {
   const todo = event.target.closest(".todo");
   if(!todo || !event.target.classList.contains("btn-delete")) return;
   const todoId = +todo.getAttribute("id");
-  todos = todos.filter(function (item) {
+   todos = todos.filter(function (item) {
     if (todoId === item.id) {
        return false 
     }
